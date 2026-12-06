@@ -175,7 +175,7 @@ The full ladder: **full import** (identical purpose) → **partial import** (use
 Core functionality requires only Python 3.10+ and the standard library:
 
 ```bash
-git clone https://github.com/ellmos-ai/prompt-listener.git
+git clone https://github.com/open201miles/prompt-listener.git
 cd prompt-listener
 ```
 
@@ -244,5 +244,5 @@ The repository enforces 10 technical invariants verified by automated contract t
 ## License & Security
 
 - **License:** MIT License. See [`LICENSE`](LICENSE) for terms.
-- **Security:** Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/ellmos-ai/prompt-listener/security/advisories) or `security@open-bricks.org`. See [`SECURITY.md`](SECURITY.md) for reporting guidelines.
+- **Security:** Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/open201miles/prompt-listener/security/advisories) or `security@open-bricks.org`. See [`SECURITY.md`](SECURITY.md) for reporting guidelines.
 - **Statutory Notice (§ 521 BGB):** This open-source software is provided free of charge. Under German statutory law (§ 521 BGB), liability of the author is limited to intent and gross negligence.

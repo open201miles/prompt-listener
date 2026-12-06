@@ -176,7 +176,7 @@ Die volle Stufenleiter: **Vollimport** (identischer Zweck) → **Teilimport** (n
 Die Kernfunktionen setzen lediglich Python 3.10+ und die Standardbibliothek voraus:
 
 ```bash
-git clone https://github.com/ellmos-ai/prompt-listener.git
+git clone https://github.com/open201miles/prompt-listener.git
 cd prompt-listener
 ```
 
@@ -245,5 +245,5 @@ Das Repository erzwingt 10 technische Invarianten, die durch automatisierte Vert
 ## Lizenz & Sicherheit
 
 - **Lizenz:** MIT-Lizenz. Siehe [`LICENSE`](LICENSE) für die Lizenzbestimmungen.
-- **Sicherheit:** Sicherheitslücken bitte diskret über [GitHub Security Advisories](https://github.com/ellmos-ai/prompt-listener/security/advisories) oder per E-Mail an `security@open-bricks.org` melden. Siehe [`SECURITY.md`](SECURITY.md) für Melderichtlinien.
+- **Sicherheit:** Sicherheitslücken bitte diskret über [GitHub Security Advisories](https://github.com/open201miles/prompt-listener/security/advisories) oder per E-Mail an `security@open-bricks.org` melden. Siehe [`SECURITY.md`](SECURITY.md) für Melderichtlinien.
 - **Gesetzlicher Hinweis (§ 521 BGB):** Die Bereitstellung dieser Open-Source-Software erfolgt unentgeltlich. Die Haftung des Autors ist gemäß § 521 BGB auf Vorsatz und grobe Fahrlässigkeit beschränkt.

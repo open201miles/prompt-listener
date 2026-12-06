@@ -107,7 +107,7 @@ Dokumentation von Sichtbarkeit, Positionierung, Zielgruppen, Metadaten und Disco
 ## Externe Empfehlungen (GitHub Topics & Ecosystem)
 
 1. **GitHub Topics:**
-   Unter `ellmos-ai/prompt-listener` -> "About" folgende Topics hinterlegen:
+   Unter `open201miles/prompt-listener` -> "About" folgende Topics hinterlegen:
    `prompt-engineering`, `prompt-analysis`, `agent-event`, `provenance`, `ai-research`, `session-logs`, `local-first`, `zero-egress`, `python`, `fork-master`
 
 2. **Ökosystem-Verlinkung:**
