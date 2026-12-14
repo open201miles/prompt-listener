@@ -31,7 +31,7 @@
 
 If you identify a security vulnerability in `prompt-listener`, please report it privately:
 
-1. **GitHub Security Advisory (Preferred):** Open a private security advisory at [ellmos-ai/prompt-listener Security Advisories](https://github.com/ellmos-ai/prompt-listener/security/advisories).
+1. **GitHub Security Advisory (Preferred):** Open a private security advisory at [open201miles/prompt-listener Security Advisories](https://github.com/open201miles/prompt-listener/security/advisories).
 2. **Email Contacts:** Send findings to `security@open-bricks.org` and `security@ellmos.ai` (CC: `lukas@open-bricks.org`, `support@lukasgeiger.com`).
 
 **Service Level Agreement (SLA):**
@@ -65,7 +65,7 @@ Please do not open public issues or public pull requests for potential security 
 
 Sollten Sie eine Sicherheitslücke in `prompt-listener` entdecken, melden Sie diese bitte vertraulich:
 
-1. **GitHub Security Advisory (Bevorzugt):** Erstellen Sie einen vertraulichen Hinweis unter [ellmos-ai/prompt-listener Security Advisories](https://github.com/ellmos-ai/prompt-listener/security/advisories).
+1. **GitHub Security Advisory (Bevorzugt):** Erstellen Sie einen vertraulichen Hinweis unter [open201miles/prompt-listener Security Advisories](https://github.com/open201miles/prompt-listener/security/advisories).
 2. **E-Mail-Kontakt:** Senden Sie die Dokumentation an `security@open-bricks.org` und `security@ellmos.ai` (CC: `lukas@open-bricks.org`, `support@lukasgeiger.com`).
 
 **Reaktionszeiten (SLA):**

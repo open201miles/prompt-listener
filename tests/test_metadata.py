@@ -2,6 +2,7 @@
 
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -41,7 +42,7 @@ def test_readme_shields_badges():
     required_badges_en = [
         "python-3.10+",
         "License-MIT",
-        "tests-33%20passed",
+        "tests-34%20passed",
         "zero%20egress",
         "AgentEvent%20v2",
         "cell%20%7C%20fork--master",
@@ -52,7 +53,7 @@ def test_readme_shields_badges():
     required_badges_de = [
         "python-3.10+",
         "Lizenz-MIT",
-        "tests-33%20bestanden",
+        "tests-34%20bestanden",
         "zero%20egress",
         "AgentEvent%20v2",
         "zellmodell%20%7C%20fork--master",
@@ -306,18 +307,33 @@ def test_marketing_log_recency():
     assert "Pfad A" in content
 
 
-def test_github_policy_clean_tracking_and_no_private_logs():
-    """Verify per GITHUB-POLICY T-20260926-455218633 that internal run logs are never tracked in git."""
-    import subprocess
-    result = subprocess.run(
+def _tracked_private_logs(run=subprocess.run):
+    """Return tracked internal log files; fail closed if git itself fails."""
+    result = run(
         ["git", "ls-files", "*MARKETING-LOG.txt", "*STATUS-LOG.txt", "BEFUNDE.md", "TASKPLAN_STATUS_*.md"],
         cwd=ROOT,
         capture_output=True,
         text=True,
         check=False,
     )
-    tracked_files = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    if result.returncode != 0:
+        raise RuntimeError(f"git ls-files failed with exit code {result.returncode}: {result.stderr.strip()}")
+    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
+
+def test_github_policy_clean_tracking_and_no_private_logs():
+    """Verify per GITHUB-POLICY T-20260926-455218633 that internal run logs are never tracked in git."""
+    tracked_files = _tracked_private_logs()
     assert not tracked_files, f"Internal/forbidden files tracked in git: {tracked_files}"
+
+
+def test_private_log_tracking_check_fails_closed_on_git_error():
+    """A failing git call must not pass as 'nothing tracked' (empty stdout)."""
+    def failing_git(args, **_kwargs):
+        return subprocess.CompletedProcess(args, 128, stdout="", stderr="fatal: not a git repository")
+
+    with pytest.raises(RuntimeError, match="exit code 128"):
+        _tracked_private_logs(run=failing_git)
 
 
 def test_pep639_license_classifiers_disjointness():

@@ -1,6 +1,6 @@
 # Third-Party Licenses & Runtime Invariants
 
-**Repository:** `ellmos-ai/prompt-listener`
+**Repository:** `open201miles/prompt-listener`
 **Stand:** 2026-09-18
 **Version:** 1.0.3
 **SPDX-License-Identifier:** MIT

@@ -5,8 +5,8 @@
 - **Repository-Hygiene & GITHUB-POLICY-Härtung (Pfad A, T-20260926-455218633):**
   - Git-Tracking für interne Protokolle (`MARKETING-LOG.txt`) per `git rm --cached` entfernt und dauerhaft in `.gitignore` verankert (`*MARKETING-LOG.txt`, `*STATUS-LOG.txt`).
   - `[project.urls]` in `pyproject.toml` bereinigt (privaten Log-Verweis entfernt).
-  - Vertragstests in `tests/test_metadata.py` um `test_github_policy_clean_tracking_and_no_private_logs` und `test_pep639_license_classifiers_disjointness` erweitert (Testbestand auf 33 erhöht, 100% bestanden).
-  - Shields.io-Badges in `README.md` und `README_de.md` auf 33 bestandene Tests synchronisiert.
+  - Vertragstests in `tests/test_metadata.py` um `test_github_policy_clean_tracking_and_no_private_logs` und `test_pep639_license_classifiers_disjointness` erweitert; `test_github_policy_clean_tracking_and_no_private_logs` verlangt einen erfolgreichen `git ls-files`-Aufruf (fail-closed, eigener Test für den Fehlerfall). Testbestand 35, im sauberen Checkout 34 bestanden und 1 übersprungen (`test_marketing_log_recency`, da `MARKETING-LOG.txt` nur lokal liegt).
+  - Shields.io-Badges in `README.md` und `README_de.md` auf das Ergebnis im sauberen Checkout synchronisiert (34 bestanden, 1 übersprungen).
 
 ## [1.0.3] - 2026-09-18
 
