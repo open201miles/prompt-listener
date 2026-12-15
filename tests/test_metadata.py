@@ -2,7 +2,10 @@
 
 import json
 import re
+import subprocess
 from pathlib import Path
+
+import pytest
 
 try:
     import tomllib
@@ -39,7 +42,7 @@ def test_readme_shields_badges():
     required_badges_en = [
         "python-3.10+",
         "License-MIT",
-        "tests-31%20passed",
+        "tests-34%20passed",
         "zero%20egress",
         "AgentEvent%20v2",
         "cell%20%7C%20fork--master",
@@ -50,7 +53,7 @@ def test_readme_shields_badges():
     required_badges_de = [
         "python-3.10+",
         "Lizenz-MIT",
-        "tests-31%20bestanden",
+        "tests-34%20bestanden",
         "zero%20egress",
         "AgentEvent%20v2",
         "zellmodell%20%7C%20fork--master",
@@ -140,7 +143,6 @@ def test_manifest_consistency_and_pyproject_urls():
         "Third-Party Licenses",
         "Parent Organization",
         "Umbrella Ecosystem",
-        "Marketing Log",
         "LLM Ready",
     ]
     for key in expected_urls:
@@ -215,6 +217,10 @@ def test_gitignore_multihost_and_locks():
     assert "LOCK.permissions.json" in content
     assert "LOCK.user.*" in content
 
+    # Internal agent run logs (GITHUB-POLICY T-20260926-455218633)
+    assert "*MARKETING-LOG.txt" in content
+    assert "*STATUS-LOG.txt" in content
+
     # Build & tool caches
     assert "uv.lock" in content
     assert ".pytest_cache/" in content
@@ -285,14 +291,62 @@ def test_third_party_licenses_and_security():
 
 
 def test_marketing_log_recency():
-    """Verify that repo-local MARKETING-LOG.txt is present and documents Release 1.0.3."""
+    """Verify the local-only MARKETING-LOG.txt documents Release 1.0.3 when present.
+
+    Per GITHUB-POLICY the log is untracked (see
+    test_github_policy_clean_tracking_and_no_private_logs), so a fresh clone
+    or CI checkout does not have it and the check is skipped there.
+    """
     marketing_log = ROOT / "MARKETING-LOG.txt"
-    assert marketing_log.is_file(), "MARKETING-LOG.txt must exist"
+    if not marketing_log.is_file():
+        pytest.skip("MARKETING-LOG.txt is local-only (untracked per GITHUB-POLICY)")
 
     content = marketing_log.read_text(encoding="utf-8")
     assert "Release 1.0.3" in content
     assert "2026-09-18" in content
     assert "Pfad A" in content
+
+
+def _tracked_private_logs(run=subprocess.run):
+    """Return tracked internal log files; fail closed if git itself fails."""
+    result = run(
+        ["git", "ls-files", "*MARKETING-LOG.txt", "*STATUS-LOG.txt", "BEFUNDE.md", "TASKPLAN_STATUS_*.md"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"git ls-files failed with exit code {result.returncode}: {result.stderr.strip()}")
+    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
+
+def test_github_policy_clean_tracking_and_no_private_logs():
+    """Verify per GITHUB-POLICY T-20260926-455218633 that internal run logs are never tracked in git."""
+    tracked_files = _tracked_private_logs()
+    assert not tracked_files, f"Internal/forbidden files tracked in git: {tracked_files}"
+
+
+def test_private_log_tracking_check_fails_closed_on_git_error():
+    """A failing git call must not pass as 'nothing tracked' (empty stdout)."""
+    def failing_git(args, **_kwargs):
+        return subprocess.CompletedProcess(args, 128, stdout="", stderr="fatal: not a git repository")
+
+    with pytest.raises(RuntimeError, match="exit code 128"):
+        _tracked_private_logs(run=failing_git)
+
+
+def test_pep639_license_classifiers_disjointness():
+    """Verify PEP 639 rule: license string expression must not co-exist with License :: classifiers."""
+    pyproject_path = ROOT / "pyproject.toml"
+    with open(pyproject_path, "rb") as f:
+        pyproject = tomllib.load(f)
+    license_str = pyproject["project"].get("license")
+    classifiers = pyproject["project"].get("classifiers", [])
+    if license_str:
+        license_classifiers = [c for c in classifiers if c.startswith("License ::")]
+        assert not license_classifiers, f"PEP 639 violation: license string '{license_str}' coexists with {license_classifiers}"
+
 
 def test_final_gate_compliance_and_pep561():
     """Verify PEP 561 py.typed marker and TODO.md STATUS table compliance."""

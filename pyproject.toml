@@ -54,7 +54,6 @@ Security = "https://github.com/open201miles/prompt-listener/blob/master/SECURITY
 "Third-Party Licenses" = "https://github.com/open201miles/prompt-listener/blob/master/THIRD_PARTY_LICENSES.md"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
-"Marketing Log" = "https://github.com/open201miles/prompt-listener/blob/master/MARKETING-LOG.txt"
 "LLM Ready" = "https://github.com/open201miles/prompt-listener/blob/master/llms.txt"
 
 [tool.setuptools]
