@@ -15,8 +15,6 @@
 
 [![Python-Version](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-yellow.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-34%20bestanden%20%7C%201%20%C3%BCbersprungen-brightgreen.svg)](tests/)
-[![Netzwerk: Zero Egress](https://img.shields.io/badge/netzwerk-zero%20egress%20(standard)-success.svg)](SECURITY.md)
 [![Schema: AgentEvent v2](https://img.shields.io/badge/schema-AgentEvent%20v2-orange.svg)](schema/agent_event_v2.py)
 [![Architektur: Zellmodell | Fork-Master](https://img.shields.io/badge/architektur-zellmodell%20%7C%20fork--master-purple.svg)](FORKS.md)
 
@@ -29,7 +27,7 @@
 - [Ablauf-Sequenz](#ablauf-sequenz)
 - [Das Template- & Zell-Modell](#das-template---zell-modell)
 - [Zielgruppen & Auffindbarkeit](#zielgruppen--auffindbarkeit)
-- [Vergleichsmatrix gegenüber Alternativen](#vergleichsmatrix-gegenüber-alternativen)
+- [Eigenschaften im Überblick](#eigenschaften-im-überblick)
 - [Schnellstart](#schnellstart)
 - [Ausgabe-Artefakte](#ausgabe-artefakte)
 - [Provenienz](#provenienz)
@@ -153,20 +151,21 @@ Die volle Stufenleiter: **Vollimport** (identischer Zweck) → **Teilimport** (n
 
 ---
 
-## Vergleichsmatrix gegenüber Alternativen
+<a id="vergleichsmatrix-gegenüber-alternativen"></a>
+## Eigenschaften im Überblick
 
-| Dimension | `prompt-listener` | Live-Telemetrie-Daemons | Cloud-Tracing (Langfuse / Phoenix) | Ad-Hoc Grep / Bash-Skripte | Generisches OpenTelemetry |
-|---|---|---|---|---|---|
-| **Datenschutz & Netzwerk** (`INV-LOCAL-01`) | **100% Offline (Zero Egress)** | Kontinuierlicher Netzwerk-Egress | Cloud-API zwingend erforderlich | Lokal | Netzwerk-Export abhängig |
-| **Betriebsmodus** (`INV-POSTHOC-02`) | **Rein statische Post-Hoc Logs** | Live-Prozess-Überwachung | Live-Interceptor / Hook | Post-Hoc Textsuche | Live-Event-Streaming |
-| **Laufzeit-Abhängigkeiten** (`INV-DEPEND-03`) | **Nur Python Stdlib (0 Deps)** | Native Hooks & Daemons | Umfangreiche SDK-Abhängigkeiten | Shell-Utilities | Komplexe OTEL-Pakete |
-| **Provenienz-Ledger** (`INV-SCHEMA-04`) | **AgentEvent v2 (18 Sub-Ledger)** | Flache Metriken / Traces | Spans & Traces | Unstrukturiertes Plaintext | Generische verteilte Spans |
-| **Mehrstufige Pipeline** (`INV-PIPELINE-05`) | **5 distinkte Stufen (0–4)** | Flacher Metrik-Stream | Reine Trace-Spans | Single-Pass Regex | Event-Bus Pipeline |
-| **Architekturmodell** (`INV-TEMPLATE-06`) | **Fork-Master & Zellmodell** | Zentralisierter Dienst | SaaS-Plattform / Self-Host | Fragile Ad-hoc Skripte | Geteilte Bibliothek |
-| **Fähigkeiten-Isolation** (`INV-PRIVACY-07`) | **Sensible Angriffsfläche isoliert** | Erweitert Angriffsfläche | Externe Datenspeicherung | Minimal / Lokal | Breite Agenten-Rechte |
-| **Prompt-Archäologie** (`INV-METRICS-08`) | **Native Wendepunkte & Typen** | Nicht unterstützt | Generische Token-Zählung | Manuelle Regexe | Nicht unterstützt |
-| **Ausgabe-Formate** (`INV-FORMAT-09`) | **Dual (Markdown + JSONL)** | Dashboards / Zeitreihen | Web-UI & Cloud-Speicher | Terminal stdout | Collector Ingestion |
-| **Sicherheits-SLA** (`INV-SLA-10`) | **Dokumentierte 48h-SLA** | Proprietär | Herstellerabhängig | Keine | Communityabhängig |
+| Dimension | `prompt-listener` |
+|---|---|
+| **Datenschutz & Netzwerk** (`INV-LOCAL-01`) | **100% Offline (Zero Egress)** |
+| **Betriebsmodus** (`INV-POSTHOC-02`) | **Rein statische Post-Hoc Logs** |
+| **Laufzeit-Abhängigkeiten** (`INV-DEPEND-03`) | **Nur Python Stdlib (0 Deps)** |
+| **Provenienz-Ledger** (`INV-SCHEMA-04`) | **AgentEvent v2 (18 Sub-Ledger)** |
+| **Mehrstufige Pipeline** (`INV-PIPELINE-05`) | **5 distinkte Stufen (0–4)** |
+| **Architekturmodell** (`INV-TEMPLATE-06`) | **Fork-Master & Zellmodell** |
+| **Fähigkeiten-Isolation** (`INV-PRIVACY-07`) | **Sensible Angriffsfläche isoliert** |
+| **Prompt-Archäologie** (`INV-METRICS-08`) | **Native Wendepunkte & Typen** |
+| **Ausgabe-Formate** (`INV-FORMAT-09`) | **Dual (Markdown + JSONL)** |
+| **Sicherheits-SLA** (`INV-SLA-10`) | **Dokumentierte 48h-SLA** |
 
 ---
 
@@ -238,12 +237,12 @@ Das Repository erzwingt 10 technische Invarianten, die durch automatisierte Vert
 - **Zero-Copyleft-Garantie:** 100% freie Lizenzen (PSF-2.0, MIT, Apache-2.0).
 - **RunAsInvoker:** Arbeitet unprivilegiert im Benutzerkontext ohne Rechteerweiterung.
 - **Umfassendes Lizenz-Audit:** Siehe [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) für die vollständige SPDX-Aufstellung.
-- **Sicherheits-SLA:** Verbindliche 48h-Reaktions-SLA in [`SECURITY.md`](SECURITY.md).
+- **Sicherheits-SLA:** Angestrebte 48h-Reaktions-SLA in [`SECURITY.md`](SECURITY.md).
 
 ---
 
 ## Lizenz & Sicherheit
 
 - **Lizenz:** MIT-Lizenz. Siehe [`LICENSE`](LICENSE) für die Lizenzbestimmungen.
-- **Sicherheit:** Sicherheitslücken bitte diskret über [GitHub Security Advisories](https://github.com/open201miles/prompt-listener/security/advisories) oder per E-Mail an `security@open-bricks.org` melden. Siehe [`SECURITY.md`](SECURITY.md) für Melderichtlinien.
+- **Sicherheit:** Sicherheitslücken bitte diskret über [GitHub Security Advisories](https://github.com/open201miles/prompt-listener/security/advisories) oder per E-Mail an `kontakt@lukas-geiger-ai.de` melden. Siehe [`SECURITY.md`](SECURITY.md) für Melderichtlinien.
 - **Gesetzlicher Hinweis (§ 521 BGB):** Die Bereitstellung dieser Open-Source-Software erfolgt unentgeltlich. Die Haftung des Autors ist gemäß § 521 BGB auf Vorsatz und grobe Fahrlässigkeit beschränkt.

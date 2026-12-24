@@ -14,8 +14,6 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-34%20passed%20%7C%201%20skipped-brightgreen.svg)](tests/)
-[![Network: Zero Egress](https://img.shields.io/badge/network-zero%20egress%20(default)-success.svg)](SECURITY.md)
 [![Schema: AgentEvent v2](https://img.shields.io/badge/schema-AgentEvent%20v2-orange.svg)](schema/agent_event_v2.py)
 [![Architecture: Cell | Fork-Master](https://img.shields.io/badge/architecture-cell%20%7C%20fork--master-purple.svg)](FORKS.md)
 
@@ -28,7 +26,7 @@
 - [Execution Flow](#execution-flow)
 - [The Template & Cell Model](#the-template--cell-model)
 - [Target Personas & Discoverability](#target-personas--discoverability)
-- [Comparative Matrix vs. Alternatives](#comparative-matrix-vs-alternatives)
+- [At a glance](#at-a-glance)
 - [Quick Start](#quick-start)
 - [Output Artifacts](#output-artifacts)
 - [Provenance](#provenance)
@@ -147,25 +145,23 @@ The full ladder: **full import** (identical purpose) → **partial import** (use
 | **`[PERSONA-03]`** | **Security, Compliance & Governance Auditors** | Conducts post-hoc log audits with zero background telemetry daemons, 100% offline data privacy, and verifiable audit ledgers. |
 | **`[PERSONA-04]`** | **Local-First & Privacy-Conscious Tool Builders** | Demands standard-library-only parsing units with zero runtime bloat, zero network egress by default, and isolated fork capabilities. |
 
-### High-Intent Search & SEO Keywords
-`prompt analysis pipeline`, `agent session log parser`, `AgentEvent provenance schema`, `prompt archaeology`, `post-hoc session audit`, `local-first agent evaluation`, `zero-egress prompt analyzer`, `human-AI interaction metrics`, `prompt classification pipeline`, `audit trail for LLM agents`.
-
 ---
 
-## Comparative Matrix vs. Alternatives
+<a id="comparative-matrix-vs-alternatives"></a>
+## At a glance
 
-| Dimension | `prompt-listener` | Live Telemetry Daemons | Cloud Tracing (Langfuse / Phoenix) | Ad-Hoc Grep / Bash Scripts | Generic OpenTelemetry |
-|---|---|---|---|---|---|
-| **Data Privacy & Network** (`INV-LOCAL-01`) | **100% Offline (Zero Egress)** | Continuous Background Egress | Cloud API Required | Local Only | Network Export Dependent |
-| **Operational Mode** (`INV-POSTHOC-02`) | **Post-Hoc Static Logs Only** | Live Process Hooking | Live Interceptor | Post-Hoc Text Search | Live Event Streaming |
-| **Runtime Dependencies** (`INV-DEPEND-03`) | **Python Stdlib Only (0 Deps)** | Native Hooks & Daemons | Heavy SDK Dependencies | Shell Utilities | Complex OTEL Packages |
-| **Provenance Ledger** (`INV-SCHEMA-04`) | **AgentEvent v2 (18 Sub-Ledgers)** | Basic Metrics / Traces | Span Trees & Spans | Unstructured Plaintext | Standard Distributed Spans |
-| **Multi-Stage Processing** (`INV-PIPELINE-05`) | **5 Distinct Tiers (0–4)** | Flat Metric Stream | Tracing Spans Only | Single-Pass Regex | Event Bus Pipeline |
-| **Architecture Model** (`INV-TEMPLATE-06`) | **Fork-Master & Cell Model** | Centralized Service | SaaS Platform / Self-Host | Fragile Ad-hoc Scripts | Shared Library |
-| **Capability Isolation** (`INV-PRIVACY-07`) | **Sensitive Surface Isolated** | Expands Attack Surface | External Data Storage | Minimal / Script Local | Broad Agent Permissions |
-| **Prompt Archaeology** (`INV-METRICS-08`) | **Native Turning Points & Types** | Not Supported | Generic Token Counts | Manual Expression Matching | Not Supported |
-| **Output Formats** (`INV-FORMAT-09`) | **Dual (Markdown + JSONL)** | Dashboards / Time Series | Web UI & Cloud Storage | Terminal stdout | Collector Ingestion |
-| **Security SLA** (`INV-SLA-10`) | **Documented 48h SLA** | Proprietary | Vendor Dependent | None | Community Dependent |
+| Dimension | `prompt-listener` |
+|---|---|
+| **Data Privacy & Network** (`INV-LOCAL-01`) | **100% Offline (Zero Egress)** |
+| **Operational Mode** (`INV-POSTHOC-02`) | **Post-Hoc Static Logs Only** |
+| **Runtime Dependencies** (`INV-DEPEND-03`) | **Python Stdlib Only (0 Deps)** |
+| **Provenance Ledger** (`INV-SCHEMA-04`) | **AgentEvent v2 (18 Sub-Ledgers)** |
+| **Multi-Stage Processing** (`INV-PIPELINE-05`) | **5 Distinct Tiers (0–4)** |
+| **Architecture Model** (`INV-TEMPLATE-06`) | **Fork-Master & Cell Model** |
+| **Capability Isolation** (`INV-PRIVACY-07`) | **Sensitive Surface Isolated** |
+| **Prompt Archaeology** (`INV-METRICS-08`) | **Native Turning Points & Types** |
+| **Output Formats** (`INV-FORMAT-09`) | **Dual (Markdown + JSONL)** |
+| **Security SLA** (`INV-SLA-10`) | **Documented 48h SLA** |
 
 ---
 
@@ -244,5 +240,5 @@ The repository enforces 10 technical invariants verified by automated contract t
 ## License & Security
 
 - **License:** MIT License. See [`LICENSE`](LICENSE) for terms.
-- **Security:** Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/open201miles/prompt-listener/security/advisories) or `security@open-bricks.org`. See [`SECURITY.md`](SECURITY.md) for reporting guidelines.
+- **Security:** Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/open201miles/prompt-listener/security/advisories) or `kontakt@lukas-geiger-ai.de`. See [`SECURITY.md`](SECURITY.md) for reporting guidelines.
 - **Statutory Notice (§ 521 BGB):** This open-source software is provided free of charge. Under German statutory law (§ 521 BGB), liability of the author is limited to intent and gross negligence.
