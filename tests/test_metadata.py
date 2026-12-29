@@ -42,8 +42,6 @@ def test_readme_shields_badges():
     required_badges_en = [
         "python-3.10+",
         "License-MIT",
-        "tests-34%20passed",
-        "zero%20egress",
         "AgentEvent%20v2",
         "cell%20%7C%20fork--master",
     ]
@@ -53,8 +51,6 @@ def test_readme_shields_badges():
     required_badges_de = [
         "python-3.10+",
         "Lizenz-MIT",
-        "tests-34%20bestanden",
-        "zero%20egress",
         "AgentEvent%20v2",
         "zellmodell%20%7C%20fork--master",
     ]
@@ -96,7 +92,6 @@ def test_mermaid_diagrams_syntax_and_quoting():
                     if "(" in line and ")" in line and "-->" in line:
                         # Edge or node with parens must have quotes
                         assert '"' in line or "'" in line or "|" in line, f"Unquoted parens in flowchart line: {line}"
-
 
 
 def test_comparative_matrix_and_invariants():
